@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Geist', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Cabinet Grotesk', sans-serif;
+}
+
+:root {
+  --bg:        #080B14;
+  --surface:   #0F1220;
+  --surface2:  #1A2035;
+  --border:    #2A3050;
+  --muted:     #8899BB;
+  --text:      #C8D4F0;
+  --heading:   #EAEFFB;
+  --cyan:      #00D1C1;
+  --orange:    #F97316;
+  --success:   #22C55E;
+  --error:     #EF4444;
+  --info:      #60A5FA;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
