@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import LevelBadge from "@/components/LevelBadge";
-import { getCurrentSession, clearCurrentSession, addLeaderboardEntry, addHistoryEntry } from "@/lib/storage";
+import { getCurrentSession, clearCurrentSession, addHistoryEntry } from "@/lib/storage";
+import { addLeaderboardEntry } from "@/lib/leaderboard";
 import { computeAccuracy } from "@/lib/quiz";
 import type { QuizSession } from "@/types/quiz";
 
@@ -16,14 +17,15 @@ export default function ResultPage() {
   });
 
   useEffect(() => {
-    if (!session) {
-      router.replace("/quiz");
-      return;
-    }
+    async function submit() {
+      if (!session) {
+        router.replace("/quiz");
+        return;
+      }
     const completedAt = session.completedAt!;
     const correctCount = session.answers.filter((a) => a.correct).length;
     const accuracy = computeAccuracy(correctCount, session.questions.length);
-    addLeaderboardEntry({
+    await addLeaderboardEntry({
       nickname: session.nickname,
       score: session.score,
       accuracy,
@@ -41,9 +43,11 @@ export default function ResultPage() {
       accuracy,
       completedAt,
     });
-    clearCurrentSession();
+      clearCurrentSession();
+    }
     // router is stable; session is set once from lazy init and never changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
+    submit();
   }, []);
 
   if (!session) return null;

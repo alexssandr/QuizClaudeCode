@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import LeaderboardTable from "@/components/LeaderboardTable";
 import LevelBadge from "@/components/LevelBadge";
-import type { Category, Level } from "@/types/quiz";
-import { getLeaderboard, getNickname } from "@/lib/storage";
+import type { Category, Level, LeaderboardEntry } from "@/types/quiz";
+import { getNickname } from "@/lib/storage";
+import { getLeaderboard } from "@/lib/leaderboard";
 
 const CATEGORIES: { value: Category; label: string }[] = [
   { value: "cli", label: "CLI" },
@@ -18,9 +19,17 @@ const LEVELS: Level[] = ["basic", "intermediate", "advanced"];
 export default function RankingPage() {
   const [category, setCategory] = useState<Category>("cli");
   const [level, setLevel] = useState<Level>("basic");
-
-  const entries = useMemo(() => getLeaderboard(category, level), [category, level]);
+  const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
+  const [loading, setLoading] = useState(true);
   const nickname = getNickname();
+
+  useEffect(() => {
+    setLoading(true);
+    getLeaderboard(category, level).then((data) => {
+      setEntries(data);
+      setLoading(false);
+    });
+  }, [category, level]);
 
   return (
     <div className="space-y-6">
@@ -51,7 +60,11 @@ export default function RankingPage() {
       </div>
 
       <div className="bg-[#0F1220] rounded-[12px] p-4">
-        <LeaderboardTable entries={entries} currentNickname={nickname} />
+        {loading ? (
+          <p className="text-center text-[#8899BB] py-8 font-mono text-sm">carregando...</p>
+        ) : (
+          <LeaderboardTable entries={entries} currentNickname={nickname} />
+        )}
       </div>
     </div>
   );
