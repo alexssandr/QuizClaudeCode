@@ -9,9 +9,9 @@ interface LevelBadgeProps {
 }
 
 const META: Record<Level, { label: string; color: string; selectedColor: string }> = {
-  basic: { label: "Básico", color: "border-[#2A3050] text-[#8899BB] hover:border-[#8899BB]", selectedColor: "border-emerald-500 bg-emerald-900/40 text-emerald-400" },
-  intermediate: { label: "Intermediário", color: "border-[#2A3050] text-[#8899BB] hover:border-[#8899BB]", selectedColor: "border-amber-500 bg-amber-900/40 text-amber-400" },
-  advanced: { label: "Avançado", color: "border-[#2A3050] text-[#8899BB] hover:border-[#8899BB]", selectedColor: "border-red-500 bg-red-900/40 text-red-400" },
+  basic: { label: "Básico", color: "border-[#2A3050] text-[#8899BB] hover:border-[#8899BB]", selectedColor: "border-[#22C55E] bg-[#22C55E]/10 text-[#22C55E]" },
+  intermediate: { label: "Intermediário", color: "border-[#2A3050] text-[#8899BB] hover:border-[#8899BB]", selectedColor: "border-[#F97316] bg-[#F97316]/10 text-[#F97316]" },
+  advanced: { label: "Avançado", color: "border-[#2A3050] text-[#8899BB] hover:border-[#8899BB]", selectedColor: "border-[#EF4444] bg-[#EF4444]/10 text-[#EF4444]" },
 };
 
 export default function LevelBadge({ level, selected, onClick }: LevelBadgeProps) {

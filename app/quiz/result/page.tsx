@@ -71,20 +71,20 @@ export default function ResultPage() {
       </div>
 
       <div className="bg-[#0F1220] rounded-[12px] p-8 space-y-4">
-        <div className="text-6xl font-mono font-bold text-[#00D1C1]">{session.score}</div>
+        <div className="text-6xl font-mono font-bold [font-variant-numeric:tabular-nums] text-[#00D1C1]">{session.score}</div>
         <div className="text-[#8899BB] text-sm">pontos</div>
 
         <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#2A3050]">
           <div>
-            <div className="text-2xl font-bold text-[#EAEFFB]">{accuracy}%</div>
+            <div className="text-2xl font-mono font-bold [font-variant-numeric:tabular-nums] text-[#EAEFFB]">{accuracy}%</div>
             <div className="text-xs text-[#8899BB] mt-1">acertos</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-[#EAEFFB]">{correctCount}/{session.questions.length}</div>
+            <div className="text-2xl font-mono font-bold [font-variant-numeric:tabular-nums] text-[#EAEFFB]">{correctCount}/{session.questions.length}</div>
             <div className="text-xs text-[#8899BB] mt-1">corretas</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-[#EAEFFB]">{pct}%</div>
+            <div className="text-2xl font-mono font-bold [font-variant-numeric:tabular-nums] text-[#EAEFFB]">{pct}%</div>
             <div className="text-xs text-[#8899BB] mt-1">do máximo</div>
           </div>
         </div>

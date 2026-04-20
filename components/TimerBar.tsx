@@ -13,7 +13,9 @@ export default function TimerBar({ timeRemaining, timeLimit }: TimerBarProps) {
     <div className="w-full">
       <div className="flex justify-between text-sm text-[#8899BB] mb-1">
         <span>Tempo</span>
-        <span className={timeRemaining <= 5 ? "text-[#F97316] font-mono font-bold" : "font-mono"}>{timeRemaining}s</span>
+        <span className={`font-mono [font-variant-numeric:tabular-nums] ${timeRemaining <= 5 ? "text-[#F97316] font-bold" : ""}`}>
+          {timeRemaining}s
+        </span>
       </div>
       <div className="h-2 bg-[#1A2035] rounded-full overflow-hidden">
         <div

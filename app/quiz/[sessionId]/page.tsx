@@ -112,12 +112,12 @@ export default function GameplayPage({ params }: { params: Promise<{ sessionId: 
       <ProgressBar current={session.currentIndex + 1} total={session.questions.length} />
 
       <div className="flex items-center justify-between text-sm">
-        <span className="text-[#8899BB]">Score: <span className="text-[#EAEFFB] font-mono font-bold">{session.score}</span></span>
+        <span className="text-[#8899BB]">Score: <span className="text-[#EAEFFB] font-mono font-bold [font-variant-numeric:tabular-nums]">{session.score}</span></span>
         <TimerBar timeRemaining={timeRemaining} timeLimit={q.timeLimit} />
       </div>
 
       <div className="bg-[#0F1220] rounded-[12px] p-5">
-        <p className="text-[#EAEFFB] leading-relaxed font-medium">{q.question}</p>
+        <p className="font-display font-bold text-[#EAEFFB] leading-relaxed">{q.question}</p>
       </div>
 
       <div className="space-y-2">

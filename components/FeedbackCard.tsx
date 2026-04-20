@@ -10,8 +10,8 @@ interface FeedbackCardProps {
 export default function FeedbackCard({ correct, timedOut, explanation, docUrl }: FeedbackCardProps) {
   const icon = correct ? "✓" : "✗";
   const title = timedOut ? "Tempo esgotado!" : correct ? "Correto!" : "Incorreto";
-  const bg = correct ? "border-green-500 bg-green-950/50" : "border-red-500 bg-red-950/50";
-  const iconColor = correct ? "text-green-400" : "text-red-400";
+  const bg = correct ? "border-[#22C55E] bg-[#22C55E]/10" : "border-[#EF4444] bg-[#EF4444]/10";
+  const iconColor = correct ? "text-[#22C55E]" : "text-[#EF4444]";
 
   return (
     <div className={`rounded-[8px] border-2 p-4 ${bg}`}>

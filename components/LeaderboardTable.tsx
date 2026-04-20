@@ -32,12 +32,12 @@ export default function LeaderboardTable({ entries, currentNickname }: Leaderboa
                 key={entry.sessionId}
                 className={`border-b border-[#2A3050] ${isMe ? "bg-[#00D1C1]/5" : ""}`}
               >
-                <td className="py-2 pr-3 text-[#8899BB] font-mono">{i + 1}</td>
+                <td className="py-2 pr-3 text-[#8899BB] font-mono [font-variant-numeric:tabular-nums]">{i + 1}</td>
                 <td className={`py-2 pr-3 font-medium ${isMe ? "text-[#00D1C1]" : "text-[#C8D4F0]"}`}>
                   {entry.nickname} {isMe && <span className="text-xs text-[#00D1C1]/70">(você)</span>}
                 </td>
-                <td className="py-2 pr-3 text-right font-mono text-[#EAEFFB]">{entry.score}</td>
-                <td className="py-2 pr-3 text-right text-[#8899BB]">{entry.accuracy}%</td>
+                <td className="py-2 pr-3 text-right font-mono [font-variant-numeric:tabular-nums] text-[#EAEFFB]">{entry.score}</td>
+                <td className="py-2 pr-3 text-right font-mono [font-variant-numeric:tabular-nums] text-[#8899BB]">{entry.accuracy}%</td>
                 <td className="py-2 text-right text-[#8899BB] text-xs">
                   {new Date(entry.date).toLocaleDateString("pt-BR")}
                 </td>
